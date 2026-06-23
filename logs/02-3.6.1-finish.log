@@ -1,0 +1,10 @@
+ Container poc-kong-db Running 
+ Container poc-kong-db Waiting 
+ Container poc-kong-db Healthy 
+ Container kong-upgrade-poc-kong-run-8faa48b0d25c Creating 
+ Container kong-upgrade-poc-kong-run-8faa48b0d25c Created 
+migrating opentelemetry on database 'kong'...
+opentelemetry migrated up to: 001_331_to_332 (executed)
+1 migration processed
+1 executed
+No pending migrations to finish

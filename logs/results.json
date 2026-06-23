@@ -1,0 +1,12 @@
+{
+  "generated": "2026-06-23T17:35:00Z",
+  "note": "completed",
+  "steps": [
+    {"label":"3.4.2","image":"kong:3.4.2","version":"3.4.2","migrations":"bootstrap OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"},
+    {"label":"3.5.0","image":"kong:3.5.0","version":"3.5.0","migrations":"up+finish OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"},
+    {"label":"3.6.1","image":"kong:3.6.1","version":"3.6.1","migrations":"up+finish OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"},
+    {"label":"3.7.1","image":"kong:3.7.1","version":"3.7.1","migrations":"up+finish OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"},
+    {"label":"3.8.0","image":"kong:3.8.0","version":"3.8.0","migrations":"up+finish OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"},
+    {"label":"3.9.2-patch","image":"suriyaruk/kong-oss-3.9.2-patch:3.9.2-1.31.1.1-rpm","version":"3.9.2","migrations":"up+finish OK","entities":"svc=1 route=1 cons=1","traffic":"200(key)=200 401(no-key)=401","status":"PASS"}
+  ]
+}

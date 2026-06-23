@@ -1,0 +1,9 @@
+ Container poc-kong-db Running 
+ Container poc-kong-db Waiting 
+ Container poc-kong-db Healthy 
+ Container kong-upgrade-poc-kong-run-141c0c4574e7 Creating 
+ Container kong-upgrade-poc-kong-run-141c0c4574e7 Created 
+migrating core on database 'kong'...
+core migrated up to: 021_340_to_350 (executed)
+1 migration processed
+1 executed

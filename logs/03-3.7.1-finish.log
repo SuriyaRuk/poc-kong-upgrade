@@ -1,0 +1,10 @@
+ Container poc-kong-db Running 
+ Container poc-kong-db Waiting 
+ Container poc-kong-db Healthy 
+ Container kong-upgrade-poc-kong-run-117f2db117df Creating 
+ Container kong-upgrade-poc-kong-run-117f2db117df Created 
+migrating ai-proxy on database 'kong'...
+ai-proxy migrated up to: 001_360_to_370 (executed)
+1 migration processed
+1 executed
+No pending migrations to finish

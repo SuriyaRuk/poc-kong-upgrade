@@ -1,0 +1,6 @@
+=== 3.6.1 ===
+image: kong:3.6.1
+kong version: 3.6.1
+entities: svc=1 route=1 cons=1
+traffic: 200(key)=200 401(no-key)=401
+result: PASS

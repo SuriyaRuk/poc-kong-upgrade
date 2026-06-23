@@ -1,0 +1,4 @@
+ Container poc-kong-db Running 
+ Image kong:3.8.1 Pulling 
+ Image kong:3.8.1 Error manifest for kong:3.8.1 not found: manifest unknown: manifest unknown
+Error response from daemon: manifest for kong:3.8.1 not found: manifest unknown: manifest unknown

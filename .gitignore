@@ -1,0 +1,10 @@
+# Secrets / local env
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Editor / tooling
+.claude/
+.DS_Store

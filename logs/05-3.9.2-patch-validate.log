@@ -1,0 +1,6 @@
+=== 3.9.2-patch ===
+image: suriyaruk/kong-oss-3.9.2-patch:3.9.2-1.31.1.1-rpm
+kong version: 3.9.2
+entities: svc=1 route=1 cons=1
+traffic: 200(key)=200 401(no-key)=401
+result: PASS

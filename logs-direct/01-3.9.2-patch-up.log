@@ -1,0 +1,25 @@
+ Container poc-kong-db Running 
+ Container poc-kong-db Waiting 
+ Container poc-kong-db Healthy 
+ Container kong-upgrade-poc-kong-run-66f006bab9c0 Creating 
+ Container kong-upgrade-poc-kong-run-66f006bab9c0 Created 
+migrating core on database 'kong'...
+core migrated up to: 021_340_to_350 (executed)
+core migrated up to: 022_350_to_360 (executed)
+core migrated up to: 023_360_to_370 (executed)
+core migrated up to: 024_380_to_390 (executed)
+migrating acme on database 'kong'...
+acme migrated up to: 003_350_to_360 (pending)
+migrating ai-proxy on database 'kong'...
+ai-proxy migrated up to: 001_360_to_370 (pending)
+migrating opentelemetry on database 'kong'...
+opentelemetry migrated up to: 001_331_to_332 (pending)
+migrating rate-limiting on database 'kong'...
+rate-limiting migrated up to: 006_350_to_360 (pending)
+migrating response-ratelimiting on database 'kong'...
+response-ratelimiting migrated up to: 001_350_to_360 (pending)
+9 migrations processed
+4 executed
+5 pending
+
+Database has pending migrations; run 'kong migrations finish' when ready

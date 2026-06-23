@@ -1,0 +1,76 @@
+# Kong upgrade PoC — Traditional mode (Postgres) for in-place migration testing.
+# The Kong image is swapped per upgrade step via the KONG_IMAGE env var
+# (see .env and run-poc.sh). One persistent Postgres holds the DB across all steps.
+#
+# Services:
+#   db    - PostgreSQL (persistent volume; survives every Kong version swap)
+#   mock  - upstream echo/httpbin target so proxied traffic returns real 200s
+#   kong  - Kong Gateway; image = ${KONG_IMAGE}; also used as a one-off runner
+#           for `kong migrations ...` via `docker compose run --rm kong ...`
+#
+# NOTE: no `version:` key — it is obsolete in Docker Compose v2 and prints a warning.
+
+name: kong-upgrade-poc
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: poc-kong-db
+    environment:
+      POSTGRES_USER: ${KONG_PG_USER:-kong}
+      POSTGRES_PASSWORD: ${KONG_PG_PASSWORD:-kongpass}
+      POSTGRES_DB: ${KONG_PG_DATABASE:-kong}
+    volumes:
+      - kong_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${KONG_PG_USER:-kong} -d ${KONG_PG_DATABASE:-kong}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+    networks: [kongnet]
+
+  mock:
+    # Multi-arch httpbin-compatible upstream (amd64 + arm64). Listens on :8080.
+    image: mccutchen/go-httpbin:v2.15.0
+    container_name: poc-kong-mock
+    restart: unless-stopped
+    networks: [kongnet]
+
+  kong:
+    image: ${KONG_IMAGE:-kong:3.4.2}
+    container_name: poc-kong
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      KONG_DATABASE: postgres
+      KONG_PG_HOST: db
+      KONG_PG_PORT: "5432"
+      KONG_PG_USER: ${KONG_PG_USER:-kong}
+      KONG_PG_PASSWORD: ${KONG_PG_PASSWORD:-kongpass}
+      KONG_PG_DATABASE: ${KONG_PG_DATABASE:-kong}
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      # Bind admin API to all interfaces so the host can reach it on :8001.
+      KONG_ADMIN_LISTEN: "0.0.0.0:8001"
+      KONG_PROXY_LISTEN: "0.0.0.0:8000"
+    ports:
+      - "8000:8000"   # proxy
+      - "8001:8001"   # admin API
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    restart: unless-stopped
+    networks: [kongnet]
+
+volumes:
+  kong_pgdata:
+
+networks:
+  kongnet:
+    name: poc-kongnet

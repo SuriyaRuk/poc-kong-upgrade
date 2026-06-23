@@ -1,0 +1,6 @@
+ Container poc-kong-db Running 
+ Container poc-kong-db Waiting 
+ Container poc-kong-db Healthy 
+ Container kong-upgrade-poc-kong-run-23b3bd50fc57 Creating 
+ Container kong-upgrade-poc-kong-run-23b3bd50fc57 Created 
+Database is already up-to-date
